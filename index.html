@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Summarizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-star"></i>
+                <h1>Review Summarizer</h1>
+            </div>
+            <p class="subtitle">Analyze product reviews from multiple e-commerce platforms</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <div class="input-container">
+                    <div class="input-group">
+                        <i class="fas fa-link"></i>
+                        <input type="url" id="articleUrl" placeholder="Enter product article URL (Amazon, eBay, etc.)" required>
+                    </div>
+                    <button id="analyzeBtn" class="analyze-btn">
+                        <i class="fas fa-search"></i>
+                        Analyze Reviews
+                    </button>
+                </div>
+            </div>
+
+            <div id="loadingSection" class="loading-section hidden">
+                <div class="loading-spinner"></div>
+                <p>Analyzing reviews from multiple platforms...</p>
+            </div>
+
+            <div id="resultsSection" class="results-section hidden">
+                <div class="product-info">
+                    <h2 id="productTitle">Product Name</h2>
+                    <div class="overall-rating">
+                        <div class="rating-display">
+                            <span id="overallRating" class="rating-number">4.5</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-text">Based on 1,234 reviews</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="platform-ratings">
+                    <h3>Platform Breakdown</h3>
+                    <div class="platforms-grid">
+                        <div class="platform-card">
+                            <div class="platform-header">
+                                <i class="fab fa-amazon"></i>
+                                <span>Amazon</span>
+                            </div>
+                            <div class="platform-rating">
+                                <span class="rating">4.3</span>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="review-count">456 reviews</span>
+                            </div>
+                        </div>
+
+                        <div class="platform-card">
+                            <div class="platform-header">
+                                <i class="fas fa-store"></i>
+                                <span>eBay</span>
+                            </div>
+                            <div class="platform-rating">
+                                <span class="rating">4.7</span>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="review-count">234 reviews</span>
+                            </div>
+                        </div>
+
+                        <div class="platform-card">
+                            <div class="platform-header">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Walmart</span>
+                            </div>
+                            <div class="platform-rating">
+                                <span class="rating">4.1</span>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="review-count">189 reviews</span>
+                            </div>
+                        </div>
+
+                        <div class="platform-card">
+                            <div class="platform-header">
+                                <i class="fas fa-globe"></i>
+                                <span>Other Sites</span>
+                            </div>
+                            <div class="platform-rating">
+                                <span class="rating">4.4</span>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="review-count">355 reviews</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-summary">
+                    <h3>Review Summary</h3>
+                    <div class="summary-content">
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4><i class="fas fa-thumbs-up"></i> Pros</h4>
+                                <ul>
+                                    <li>High quality materials</li>
+                                    <li>Fast shipping</li>
+                                    <li>Good value for money</li>
+                                    <li>Easy to use</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4><i class="fas fa-thumbs-down"></i> Cons</h4>
+                                <ul>
+                                    <li>Packaging could be better</li>
+                                    <li>Some users report durability issues</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="key-insights">
+                            <h4><i class="fas fa-lightbulb"></i> Key Insights</h4>
+                            <div class="insights-grid">
+                                <div class="insight-item">
+                                    <span class="insight-label">Most Common Praise:</span>
+                                    <span class="insight-value">Quality & Value</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Most Common Concern:</span>
+                                    <span class="insight-value">Packaging</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Recommendation Rate:</span>
+                                    <span class="insight-value">87%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" id="newAnalysisBtn">
+                        <i class="fas fa-plus"></i>
+                        Analyze Another Product
+                    </button>
+                    <button class="btn-primary" id="shareBtn">
+                        <i class="fas fa-share"></i>
+                        Share Results
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Review Summarizer. Analyze reviews from multiple e-commerce platforms.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
